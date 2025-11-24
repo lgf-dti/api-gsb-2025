@@ -34,16 +34,20 @@ const visiteurSchema = new Schema<IVisiteurDocument>(
       type: String,
       required: [true, 'Le numéro de téléphone est obligatoire'],
       trim: true,
-      match: [/^\+?[0-9]{7,15}$/, 'Numéro de téléphone invalide']
+      match: [/^(?:(?:\+|00)33|0)[1-9](?:[0-9]{8})$/, 'Numéro de téléphone français invalide (ex: 0612345678 ou +33612345678)']
     },
-    datembauche: {
+    dateEmbauche: {
       type: Date,
       default: Date.now
     }
   },
   {
+    timestamps: true,
     versionKey: false
   }
 );
+
+// Index sur email pour optimiser les recherches
+visiteurSchema.index({ email: 1 });
 
 export const VisiteurModel: Model<IVisiteurDocument> = mongoose.model<IVisiteurDocument>('Visiteur', visiteurSchema);

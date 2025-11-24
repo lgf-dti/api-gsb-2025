@@ -7,7 +7,9 @@ export interface IVisiteur{
   prenom: string;
   email: string;
   tel: string;
-  datembauche?: Date;
+  dateEmbauche?: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 
@@ -19,5 +21,5 @@ export interface ICreateVisiteur {
   prenom: string;
   email: string;
   tel: string;
-  datembauche?: Date;
+  dateEmbauche?: Date;
 }
