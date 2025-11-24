@@ -1,13 +1,16 @@
 {
-  "name": "api-gsb-2025",
+  "name": "api-sb-2025",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "API REST with Express.js, TypeScript, and MongoDB",
+  "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "nodemon",
+    "build": "tsc",
+    "start": "node dist/server.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["express", "typescript", "mongodb", "rest-api"],
+  "author": "lgf-dti",
+
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.5",
