@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import { Database } from './config/Database';
 import { VisiteurRoutes } from './routes/Visiteur';
+import { PraticienRoutes } from './routes/Praticien';
 
 // Chargement des variables d'environnement
 dotenv.config();
@@ -71,6 +72,10 @@ class App {
     // Routes visiteurs
     const visiteurRoutes = new VisiteurRoutes();
     this.app.use('/api/visiteurs', visiteurRoutes.router);
+
+    // Routes praticiens
+    const praticienRoutes = new PraticienRoutes();
+    this.app.use('/api/praticiens', praticienRoutes.router);
   }
 
 
