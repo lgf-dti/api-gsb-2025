@@ -2,7 +2,7 @@ import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { Database } from './config/Database';
-
+import { VisiteurRoutes } from './routes/Visiteur';
 
 // Chargement des variables d'environnement
 dotenv.config();
@@ -67,7 +67,12 @@ class App {
         uptime: process.uptime()
       });
     });
+  
+    // Routes visiteurs
+    const visiteurRoutes = new VisiteurRoutes();
+    this.app.use('/api/visiteurs', visiteurRoutes.router);
   }
+
 
 
   /**
