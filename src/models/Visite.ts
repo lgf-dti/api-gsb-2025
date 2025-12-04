@@ -43,7 +43,8 @@ const visiteSchema = new Schema<IVisiteDocument>(
 );
 
 // Index sur visiteurId et praticienId pour optimiser les recherches
-visiteSchema.index({ visiteurId: 1 });
-visiteSchema.index({ praticienId: 1 });
+visiteSchema.index({ visiteurId: 1, dateVisite: -1 });
+visiteSchema.index({ praticienId: 1, dateVisite: -1 });
+
 
 export const VisiteModel: Model<IVisiteDocument> = mongoose.model<IVisiteDocument>('Visite', visiteSchema);
