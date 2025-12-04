@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import { Database } from './config/Database';
 import { VisiteurRoutes } from './routes/Visiteur';
 import { PraticienRoutes } from './routes/Praticien';
+import { VisiteRoutes } from './routes/Visite';
 
 // Chargement des variables d'environnement
 dotenv.config();
@@ -76,6 +77,10 @@ class App {
     // Routes praticiens
     const praticienRoutes = new PraticienRoutes();
     this.app.use('/api/praticiens', praticienRoutes.router);
+
+    // Routes visites
+    const visiteRoutes = new VisiteRoutes();
+    this.app.use('/api/visites', visiteRoutes.router);
   }
 
 

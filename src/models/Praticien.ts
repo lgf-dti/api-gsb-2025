@@ -50,8 +50,7 @@ const praticienSchema = new Schema<IPraticienDocument>(
     },
     codePostal: {
       type: String,
-      trim: true,
-      match: [/^\d{5}$/, 'Code postal invalide']
+      trim: true
     }
   },
   {

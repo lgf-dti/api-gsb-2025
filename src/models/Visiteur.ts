@@ -43,9 +43,17 @@ const visiteurSchema = new Schema<IVisiteurDocument>(
   },
   {
     timestamps: true,
-    versionKey: false
+    versionKey: false,
+    toJSON: { virtuals: true },   
+    toObject: { virtuals: true } 
   }
 );
+
+visiteurSchema.virtual('visites', {
+  ref: 'Visite',           
+  localField: '_id',      
+  foreignField: 'visiteurId', 
+});
 
 // Index sur email pour optimiser les recherches
 visiteurSchema.index({ email: 1 });

@@ -1,3 +1,5 @@
+import { Types } from "mongoose";
+
 /**
  * Interface représentant un visiteur
  */
