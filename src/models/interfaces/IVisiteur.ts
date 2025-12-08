@@ -10,6 +10,7 @@ export interface IVisiteur{
   email: string;
   tel: string;
   dateEmbauche?: Date;
+  porteFeuillePraticiens?: Types.ObjectId[];
   createdAt?: Date;
   updatedAt?: Date;
 }
