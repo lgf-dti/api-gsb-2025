@@ -66,4 +66,23 @@ export class VisiteurController {
       });
     }
   };
+
+  public addPraticienToPortefeuille = async (req : Request, res : Response): Promise<void> => {
+      try{
+            const visiteur = await this.visiteurService.addPraticienToPortefeuille(req.params.visiteurId, req.body.praticienId);
+
+             res.status(201).json({
+        success: true,
+        message: 'Praticien ajouté au portefeuille avec succès',
+        data: visiteur
+      });
+    } catch (error: any) {
+      res.status(400).json({
+        success: false,
+        message: error.message || 'Erreur lors de la création'
+      });
+      }
+
+  };
+
 }
