@@ -37,7 +37,14 @@ export class VisiteurService {
    */
   public async getAllVisiteurs(): Promise<IVisiteurDocument[]> {
     try {
-      const visiteurs = await VisiteurModel.find().populate('visites')
+      const visiteurs = await VisiteurModel.find().populate('visites').populate({
+        path: 'portefeuille',        
+        populate: {
+          path: 'praticienId',       
+          model: 'Praticien',        
+          select: 'nom prenom ville' 
+        }
+      })
         .sort({ dateCreation: -1 })
         .exec();
       return visiteurs;

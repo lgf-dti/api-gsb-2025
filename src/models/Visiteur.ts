@@ -57,6 +57,12 @@ visiteurSchema.virtual('visites', {
   foreignField: 'visiteurId', 
 });
 
+visiteurSchema.virtual('portefeuille', {
+  ref: 'Portefeuille',           
+  localField: '_id',      
+  foreignField: 'visiteurId', 
+});
+
 // Index sur email pour optimiser les recherches
 visiteurSchema.index({ email: 1 });
 
