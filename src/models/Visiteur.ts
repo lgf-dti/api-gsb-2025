@@ -40,10 +40,7 @@ const visiteurSchema = new Schema<IVisiteurDocument>(
       type: Date,
       default: Date.now
     },
-    porteFeuillePraticiens: [{
-      type: Schema.Types.ObjectId,
-      ref: 'Praticien'
-    }]
+  
   },
   {
     timestamps: true,

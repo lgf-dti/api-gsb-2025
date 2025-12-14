@@ -19,8 +19,6 @@ export class VisiteurRoutes {
   private initializeRoutes(): void {
     // POST /api/visiteurs - Créer un visiteur
     this.router.post('/', this.visiteurController.createVisiteur);
-  // POST /api/visiteurs/:visiteurId/portefeuille - Ajouter un praticien au portefeuille (un praticien)
-    this.router.post('/:visiteurId/portefeuille', this.visiteurController.addPraticienToPortefeuille);
     // GET /api/visiteurs - Récupérer tous les visiteurs
     this.router.get('/', this.visiteurController.getAllVisiteurs);
     // GET /api/visiteurs/:id - Récupérer un visiteur par ID

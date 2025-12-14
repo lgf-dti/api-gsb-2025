@@ -1,7 +1,6 @@
 
 import { Types } from 'mongoose';
 import { VisiteurModel, IVisiteurDocument } from '../models/Visiteur';
-import { PraticienModel, IPraticienDocument } from '../models/Praticien';
 import { ICreateVisiteur } from '../models/interfaces/IVisiteur';
 /**VisiteurModel
  * Service pour gérer la logique métier des visiteurs
@@ -38,7 +37,7 @@ export class VisiteurService {
    */
   public async getAllVisiteurs(): Promise<IVisiteurDocument[]> {
     try {
-      const visiteurs = await VisiteurModel.find().populate('visites').populate('porteFeuillePraticiens')
+      const visiteurs = await VisiteurModel.find().populate('visites')
         .sort({ dateCreation: -1 })
         .exec();
       return visiteurs;
@@ -67,28 +66,5 @@ export class VisiteurService {
     }
   }
 
-  /**
-   * Ajouter un praticien au portefeuille du visiteur.
-   */
-  public async addPraticienToPortefeuille(visiteurId: string, praticienId: string): Promise<IVisiteurDocument> {
-  
-    if (!Types.ObjectId.isValid(visiteurId) || !Types.ObjectId.isValid(praticienId)) {
-      throw new Error('ID visiteur ou praticien invalide');
-    }
-
-    const praticien = await PraticienModel.findById(praticienId).select('_id').lean();
-    if (!praticien) {
-      throw new Error(`Praticien avec l'ID ${praticienId} introuvable`);
-    }
-
-    const visiteurUpdated = await VisiteurModel.findByIdAndUpdate(
-      visiteurId,
-      { $addToSet: { porteFeuillePraticiens: praticienId } },
-      { new: true, runValidators: true }
-    ).populate('porteFeuillePraticiens');
-
-    if (!visiteurUpdated) throw new Error(`Visiteur avec l'ID ${visiteurId} introuvable`);
-    return visiteurUpdated;
-  }
   
 }
