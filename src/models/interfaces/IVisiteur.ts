@@ -1,4 +1,7 @@
 import { Types } from "mongoose";
+import { IVisite } from "./IVisite"; 
+import { IPortefeuille } from "./IPortefeuille"; 
+
 
 /**
  * Interface représentant un visiteur
@@ -12,6 +15,10 @@ export interface IVisiteur{
   dateEmbauche?: Date;
   createdAt?: Date;
   updatedAt?: Date;
+
+  visites?: IVisite[]; 
+  portefeuille?: IPortefeuille[];
+
 }
 
 
