@@ -21,7 +21,7 @@ export class PortefeuilleController {
       const { visiteurId } = req.params;
       const { praticienId } = req.body; 
 
-      const lien = await this.portefeuilleService.ajouterPraticien({ 
+      const lien = await this.portefeuilleService.ajouterPraticien({
         visiteurId, 
         praticienId 
       });
