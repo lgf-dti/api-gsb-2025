@@ -16,14 +16,15 @@ export class PortefeuilleController {
   };
 
   // POST /visiteurs/:visiteurId/portefeuille
-  public ajouterPraticien = async (req: Request, res: Response) => {
+  public ajouterPraticien = async (req: Request, res: Response) => { 
     try {
       const { visiteurId } = req.params;
-      const { praticienId } = req.body; 
+      const { praticienId } = req.body;
 
       const lien = await this.portefeuilleService.ajouterPraticien({
-        visiteurId, 
-        praticienId 
+        visiteur: visiteurId, 
+        praticien: praticienId,
+        dateDebutSuivi: new Date() 
       });
       res.status(201).json(lien);
     } catch (error: any) {

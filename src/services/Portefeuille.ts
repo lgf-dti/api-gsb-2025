@@ -11,20 +11,19 @@ export class PortefeuilleService {
   public async ajouterPraticien(data: IAddPraticienToPortefeuille): Promise<IPortefeuilleDocument> {
     try {
       const lienExistant = await PortefeuilleModel.findOne({
-        visiteur: data.visiteurId,
-        praticien: data.praticienId
-      });
+            visiteur: data.visiteur,
+            praticien: data.praticien
+          });
 
       if (lienExistant) {
         throw new Error('Ce praticien est déjà dans le portefeuille de ce visiteur.');
       }
 
-      const nouveauSuivi= new PortefeuilleModel({
-        visiteur: data.visiteurId,
-        praticien: data.praticienId,
-
+      const nouveauSuivi = new PortefeuilleModel({
+          visiteur: data.visiteur,     
+          praticien: data.praticien,   
+          dateDebutSuivi: new Date()
       });
-
       await nouveauSuivi.save();
       
       return await nouveauSuivi.populate('praticien');
