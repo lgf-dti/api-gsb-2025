@@ -59,8 +59,8 @@ export class PortefeuilleService {
   public async retirerPraticien(visiteurId: string, praticienId: string): Promise<void> {
     try {
       const result = await PortefeuilleModel.findOneAndDelete({
-        visiteurId,
-        praticienId
+        visiteur : visiteurId,
+        praticien: praticienId
       });
 
       if (!result) {
