@@ -17,12 +17,12 @@ const portefeuilleSchema = new Schema<IPortefeuilleDocument>(
         type: Date,
         required: false
     },
-    praticienId: {
+    praticien: {
         type: Schema.Types.ObjectId,
         ref: 'Praticien',
         required: [true, 'L\'ID du praticien est obligatoire']
     },
-    visiteurId: {
+    visiteur: {
         type: Schema.Types.ObjectId,
         ref: 'Visiteur',
         required: [true, 'L\'ID du visiteur est obligatoire']
@@ -35,8 +35,8 @@ const portefeuilleSchema = new Schema<IPortefeuilleDocument>(
 );
 
 // Index sur visiteurId et praticienId pour optimiser les recherches
-portefeuilleSchema.index({ visiteurId: 1, dateDebutSuivi: -1 });
-portefeuilleSchema.index({ praticienId: 1, dateDebutSuivi: -1 });
+portefeuilleSchema.index({ visiteur: 1, dateDebutSuivi: -1 });
+portefeuilleSchema.index({ praticien: 1, dateDebutSuivi: -1 });
 
 
 export const PortefeuilleModel: Model<IPortefeuilleDocument> = mongoose.model<IPortefeuilleDocument>('Portefeuille', portefeuilleSchema);

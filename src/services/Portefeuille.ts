@@ -11,8 +11,8 @@ export class PortefeuilleService {
   public async ajouterPraticien(data: IAddPraticienToPortefeuille): Promise<IPortefeuilleDocument> {
     try {
       const lienExistant = await PortefeuilleModel.findOne({
-        visiteurId: data.visiteurId,
-        praticienId: data.praticienId
+        visiteur: data.visiteurId,
+        praticien: data.praticienId
       });
 
       if (lienExistant) {
@@ -20,14 +20,14 @@ export class PortefeuilleService {
       }
 
       const nouveauSuivi= new PortefeuilleModel({
-        visiteurId: data.visiteurId,
-        praticienId: data.praticienId,
+        visiteur: data.visiteurId,
+        praticien: data.praticienId,
 
       });
 
       await nouveauSuivi.save();
       
-      return await nouveauSuivi.populate('praticienId');
+      return await nouveauSuivi.populate('praticien');
 
     } catch (error: any) {
       if (error.code === 11000) { // Erreur duplicata MongoDB si index unique composite
@@ -42,9 +42,10 @@ export class PortefeuilleService {
    */
   public async getPortefeuilleByVisiteur(visiteurId: string): Promise<IPortefeuilleDocument[]> {
     try {
-      const portefeuille = await PortefeuilleModel.find({ visiteurId })
-        .populate('praticienId') // On récupère les infos complètes du Praticien
+      const portefeuille = await PortefeuilleModel.find({ visiteur: visiteurId })
+        .populate('praticien', '-createdAt -updatedAt -__v')
         .sort({ createdAt: -1 })  // Trie par ajout le plus récent
+        .select('-createdAt -updatedAt -__v')
         .exec();
 
       return portefeuille;

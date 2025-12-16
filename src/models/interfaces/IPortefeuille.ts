@@ -7,8 +7,8 @@ export interface IPortefeuille{
     _id?: string;
     dateDebutSuivi: Date;
     dateFinSuivi?: Date;
-    praticienId: Types.ObjectId;
-    visiteurId: Types.ObjectId;
+    praticien: Types.ObjectId;
+    visiteur: Types.ObjectId;
 }
 
 
@@ -18,6 +18,6 @@ export interface IPortefeuille{
 export interface IAddPraticienToPortefeuille{
     dateDebutSuivi: Date;
     dateFinSuivi?: Date;
-    praticienId: Types.ObjectId;
-    visiteurId: Types.ObjectId;
+    praticien: string;
+    visiteur: string;
 }   

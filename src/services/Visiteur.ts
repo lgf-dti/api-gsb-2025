@@ -37,15 +37,9 @@ export class VisiteurService {
    */
   public async getAllVisiteurs(): Promise<IVisiteurDocument[]> {
     try {
-      const visiteurs = await VisiteurModel.find().populate('visites').populate({
-        path: 'portefeuille',        
-        populate: {
-          path: 'praticienId',       
-          model: 'Praticien',        
-          select: 'nom prenom ville' 
-        }
-      })
-        .sort({ dateCreation: -1 })
+      const visiteurs = await VisiteurModel.find()
+        .sort({ createdAt: -1 })
+        .select('-visites -portefeuille -porteFeuillePraticiens -dateEmbauche -__v -createdAt -updatedAt')
         .exec();
       return visiteurs;
     } catch (error) {
@@ -59,7 +53,9 @@ export class VisiteurService {
    */
   public async getVisiteurById(id: string): Promise<IVisiteurDocument | null> {
     try {
-      const visiteur = await VisiteurModel.findById(id).exec();
+      const visiteur = await VisiteurModel.findById(id)
+        .select('-visites -portefeuille -porteFeuillePraticiens -dateEmbauche -__v -createdAt -updatedAt')
+        .exec();
      
       if (!visiteur) {
         throw new Error(`Visiteur avec l'ID ${id} introuvable`);
