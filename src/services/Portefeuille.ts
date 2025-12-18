@@ -53,6 +53,9 @@ export class PortefeuilleService {
     }
   }
 
+  
+  
+
   /**
    * Retire un praticien du portefeuille
    */
@@ -79,7 +82,8 @@ export class PortefeuilleService {
       const result = await PortefeuilleModel.findOneAndUpdate({
         visiteur : visiteurId,
         praticien: praticienId,
-        dateFinSuivi: Date.now()
+      },{
+        dateFinSuivi: new Date()
       });
 
       if (!result) {

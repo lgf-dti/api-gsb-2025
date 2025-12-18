@@ -42,4 +42,17 @@ export class PortefeuilleController {
       res.status(500).json({ message: error.message });
     }
   };
+
+   // PATCH /visiteurs/:visiteurId/portefeuille/
+  public arreterSuiviPraticien = async (req: Request, res: Response) => {
+    try {
+      const { visiteurId} = req.params;
+      const { praticienId } = req.body;
+      await this.portefeuilleService.arreterSuivi(visiteurId, praticienId);
+      res.status(200).send();
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  };
+
 }
