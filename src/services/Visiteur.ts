@@ -54,7 +54,7 @@ export class VisiteurService {
   public async getVisiteurById(id: string): Promise<IVisiteurDocument | null> {
     try {
       const visiteur = await VisiteurModel.findById(id)
-        .select('-visites -portefeuille -porteFeuillePraticiens -dateEmbauche -__v -createdAt -updatedAt')
+        .select('nom prenom -_id')
         .exec();
      
       if (!visiteur) {

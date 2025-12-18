@@ -42,7 +42,7 @@ export class PortefeuilleService {
   public async getPortefeuilleByVisiteur(visiteurId: string): Promise<IPortefeuilleDocument[]> {
     try {
       const portefeuille = await PortefeuilleModel.find({ visiteur: visiteurId })
-        .populate('praticien', '-createdAt -updatedAt -__v')
+        .populate('praticien', 'nom prenom')
         .sort({ createdAt: -1 })  // Trie par ajout le plus récent
         .select('-createdAt -updatedAt -__v')
         .exec();
@@ -66,6 +66,26 @@ export class PortefeuilleService {
       if (!result) {
         throw new Error('Lien introuvable dans le portefeuille.');
       }
+    } catch (error) {
+      throw error;
+    }
+  }
+
+    /**
+   * Arrête le suivi d'un praticien dans le portefeuille
+   */
+  public async arreterSuivi(visiteurId: string, praticienId: string): Promise<void> {
+    try {
+      const result = await PortefeuilleModel.findOneAndUpdate({
+        visiteur : visiteurId,
+        praticien: praticienId,
+        dateFinSuivi: Date.now()
+      });
+
+      if (!result) {
+        throw new Error('Lien introuvable dans le portefeuille.');
+      }
+        
     } catch (error) {
       throw error;
     }
