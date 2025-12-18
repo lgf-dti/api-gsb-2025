@@ -33,6 +33,8 @@ export class VisiteurRoutes {
        this.router.post('/:visiteurId/portefeuille', this.portefeuilleController.ajouterPraticien);
     // GET /api/visiteurs/:id/portefeuille - Voir le portefeuille d'un visiteur
     this.router.get('/:visiteurId/portefeuille', this.portefeuilleController.getPortefeuille);
+        // GET /api/visiteurs/:id/portefeuilleActif - Voir le portefeuille atif d'un visiteur
+    this.router.get('/:visiteurId/portefeuilleActif', this.portefeuilleController.getPortefeuilleActif);
     // DELETE /api/visiteurs/:id/portefeuille/:praticienId - Retirer un praticien
     this.router.delete('/:visiteurId/portefeuille/:praticienId', this.portefeuilleController.retirerPraticien);
     // PATCH /api/visiteurs/:id/portefeuille - Arrêter le suivi d'un praticien

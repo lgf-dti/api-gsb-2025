@@ -15,6 +15,17 @@ export class PortefeuilleController {
     }
   };
 
+    // GET /visiteurs/:visiteurId/portefeuille
+  public getPortefeuilleActif = async (req: Request, res: Response) => {
+    try {
+      const { visiteurId } = req.params;
+      const portefeuille = await this.portefeuilleService.getPortefeuilleActifByVisiteur(visiteurId);
+      res.status(200).json(portefeuille);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  };
+
   // POST /visiteurs/:visiteurId/portefeuille
   public ajouterPraticien = async (req: Request, res: Response) => { 
     try {

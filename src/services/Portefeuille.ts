@@ -53,6 +53,25 @@ export class PortefeuilleService {
     }
   }
 
+
+  /**
+   * Récupère le portefeuille de praticiens Actifs d'un visiteur spécifique
+   */
+  public async getPortefeuilleActifByVisiteur(visiteurId: string): Promise<IPortefeuilleDocument[]> {
+    try {
+      const portefeuille = await PortefeuilleModel.find({ visiteur: visiteurId, dateFinSuivi: null })
+        .populate('praticien', 'nom prenom')
+        .sort({ createdAt: -1 })  // Trie par ajout le plus récent
+        .select('-createdAt -updatedAt -__v')
+        .exec();
+
+      return portefeuille;
+    } catch (error) {
+      throw new Error('Erreur lors de la récupération du portefeuille.');
+    }
+  }
+
+
   
   
 
