@@ -1,6 +1,6 @@
 
 import { VisiteModel, IVisiteDocument } from '../models/Visite';
-import { ICreateVisite } from '../models/interfaces/IVisiteur';
+import { ICreateVisite } from '../models/interfaces/IVisite';
 /**VisiteModel
  * Service pour gérer la logique métier des visites
  */
