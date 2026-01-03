@@ -1,5 +1,4 @@
 
-import { Types } from 'mongoose';
 import { VisiteurModel, IVisiteurDocument } from '../models/Visiteur';
 import { ICreateVisiteur } from '../models/interfaces/IVisiteur';
 /**VisiteurModel
