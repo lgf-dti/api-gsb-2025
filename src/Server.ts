@@ -1,6 +1,7 @@
 import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import helmet from 'helmet';
 import { Database } from './config/Database';
 import { VisiteurRoutes } from './routes/Visiteur';
 import { PraticienRoutes } from './routes/Praticien';
@@ -34,6 +35,9 @@ class App {
    * Configure les middlewares Express
    */
   private initializeMiddlewares(): void {
+    // Sécurise les en-têtes HTTP
+    this.app.use(helmet());
+
     // Parse le JSON dans les requêtes
     this.app.use(express.json());
    
