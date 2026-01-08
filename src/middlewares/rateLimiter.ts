@@ -11,11 +11,10 @@ export const requestLimiter: RateLimitRequestHandler = rateLimit({
   legacyHeaders: false,
   message: {
     success: false,
-    error: 'TooManyRequests',
     message: 'Trop de requêtes depuis cette adresse IP, veuillez réessayer après 30 secondes.',
     retryAfter: 30 // secondes
   },
-
+  // Skip le rate limiting pour certaines IPs (ex: monitoring interne)
   skip: (req) => {
     const trustedIPs = process.env.TRUSTED_IPS?.split(',') || [];
     return trustedIPs.includes(req.ip || '');

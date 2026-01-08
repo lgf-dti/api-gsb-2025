@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { VisiteurController } from '../controllers/Visiteur';
 import { PortefeuilleController } from '../controllers/Portefeuille';
+import { requestLimiter } from '../middlewares/rateLimiter';
 
 /**
  * Configuration des routes pour les visiteurs
@@ -23,7 +24,7 @@ export class VisiteurRoutes {
     // POST /api/visiteurs - Créer un visiteur
     this.router.post('/', this.visiteurController.createVisiteur);
         // GET /api/visiteurs - Récupérer tous les visiteurs
-    this.router.get('/', this.visiteurController.getAllVisiteurs);
+    this.router.get('/', requestLimiter, this.visiteurController.getAllVisiteurs);
         // GET /api/visiteurs/:id - Récupérer un visiteur par ID
     this.router.get('/:id', this.visiteurController.getVisiteurById);
 

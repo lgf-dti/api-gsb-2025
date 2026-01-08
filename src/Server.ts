@@ -42,6 +42,8 @@ class App {
    
     // Active CORS pour toutes les origines
     this.app.use(cors());
+
+    
   }
 
 
