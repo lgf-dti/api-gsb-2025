@@ -30,7 +30,7 @@ export class VisiteurRoutes {
 
     // --- Gestion du Portefeuille ---
     // POST /api/visiteurs/:id/portefeuille - Ajouter un praticien au portefeuille
-       this.router.post('/:visiteurId/portefeuille', this.portefeuilleController.ajouterPraticien);
+    this.router.post('/:visiteurId/portefeuille', this.portefeuilleController.ajouterPraticien);
     // GET /api/visiteurs/:id/portefeuille - Voir le portefeuille d'un visiteur
     this.router.get('/:visiteurId/portefeuille', this.portefeuilleController.getPortefeuille);
         // GET /api/visiteurs/:id/portefeuilleActif - Voir le portefeuille atif d'un visiteur
