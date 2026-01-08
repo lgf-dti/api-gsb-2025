@@ -15,6 +15,7 @@ export class VisiteurController {
    */
   public createVisiteur = async (req: Request, res: Response): Promise<void> => {
     try {
+      console.log('Données reçues pour la création du visiteur:', req.body);
     const { nom, prenom, email, tel, dateEmbauche } = req.body;
     
     const visiteurData = {
@@ -24,6 +25,8 @@ export class VisiteurController {
       tel,
       dateEmbauche
     };
+
+    console.log('Données du visiteur à créer:', visiteurData);
 
       const visiteur = await this.visiteurService.createVisiteur(visiteurData);
      
