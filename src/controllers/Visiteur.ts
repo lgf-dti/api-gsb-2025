@@ -15,7 +15,17 @@ export class VisiteurController {
    */
   public createVisiteur = async (req: Request, res: Response): Promise<void> => {
     try {
-      const visiteur = await this.visiteurService.createVisiteur(req.body);
+    const { nom, prenom, email, tel, dateEmbauche } = req.body;
+    
+    const visiteurData = {
+      nom,
+      prenom,
+      email,
+      tel,
+      dateEmbauche
+    };
+
+      const visiteur = await this.visiteurService.createVisiteur(visiteurData);
      
       res.status(201).json({
         success: true,
