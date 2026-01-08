@@ -4,6 +4,21 @@ import { CorsOptions } from 'cors';
  * Configuration CORS sécurisée pour l'API
  */
 export class CorsConfig {
+  // Méthodes HTTP autorisées
+  private static readonly ALLOWED_METHODS = ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'];
+
+  // Headers autorisés
+  private static readonly ALLOWED_HEADERS = [
+    'Content-Type',
+    'Authorization',
+    'X-Requested-With',
+    'Accept',
+    'Origin'
+  ];
+
+  // Headers exposés au client
+  private static readonly EXPOSED_HEADERS = ['Content-Range', 'X-Content-Range'];
+
   /**
    * Retourne la configuration CORS basée sur les variables d'environnement
    */
@@ -26,7 +41,7 @@ export class CorsConfig {
         if (allowedOrigins.indexOf(origin) !== -1) {
           callback(null, true);
         } else {
-          callback(new Error('Non autorisé par la politique CORS'));
+          callback(new Error('Not allowed by CORS policy'));
         }
       },
 
@@ -34,19 +49,13 @@ export class CorsConfig {
       credentials: true,
 
       // Méthodes HTTP autorisées
-      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+      methods: this.ALLOWED_METHODS,
 
       // Headers autorisés
-      allowedHeaders: [
-        'Content-Type',
-        'Authorization',
-        'X-Requested-With',
-        'Accept',
-        'Origin'
-      ],
+      allowedHeaders: this.ALLOWED_HEADERS,
 
       // Headers exposés au client
-      exposedHeaders: ['Content-Range', 'X-Content-Range'],
+      exposedHeaders: this.EXPOSED_HEADERS,
 
       // Durée de cache de la preflight request (en secondes)
       maxAge: 86400, // 24 heures
@@ -67,14 +76,8 @@ export class CorsConfig {
     return {
       origin: true, // Accepte toutes les origines en développement
       credentials: true,
-      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-      allowedHeaders: [
-        'Content-Type',
-        'Authorization',
-        'X-Requested-With',
-        'Accept',
-        'Origin'
-      ]
+      methods: this.ALLOWED_METHODS,
+      allowedHeaders: this.ALLOWED_HEADERS
     };
   }
 }
