@@ -2,6 +2,7 @@ import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { Database } from './config/Database';
+import { CorsConfig } from './config/Cors';
 import { VisiteurRoutes } from './routes/Visiteur';
 import { PraticienRoutes } from './routes/Praticien';
 import { VisiteRoutes } from './routes/Visite';
@@ -40,8 +41,14 @@ class App {
     // Parse les données URL-encoded
     this.app.use(express.urlencoded({ extended: true }));
    
-    // Active CORS pour toutes les origines
-    this.app.use(cors());
+    // Active CORS avec une configuration sécurisée
+    // En développement, utilise une configuration permissive
+    // En production, utilise uniquement les origines spécifiées dans CORS_ORIGIN
+    const corsOptions = process.env.NODE_ENV === 'production'
+      ? CorsConfig.getOptions()
+      : CorsConfig.getDevelopmentOptions();
+    
+    this.app.use(cors(corsOptions));
   }
 
 
