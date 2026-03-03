@@ -1,5 +1,7 @@
+import { PraticienController } from '../controllers/Praticien';
 import { PortefeuilleModel, IPortefeuilleDocument } from '../models/Portefeuille';
 import { IAddPraticienToPortefeuille } from '../models/interfaces/IPortefeuille';
+import { PraticienModel } from '../models/Praticien';
 /**
  * Service pour gérer la logique métier du portefeuille
  */
@@ -18,6 +20,13 @@ export class PortefeuilleService {
       if (lienExistant) {
         throw new Error('Ce praticien est déjà dans le portefeuille de ce visiteur.');
       }
+
+      const praticienExiste = await PraticienModel.findOne({ _id: data.praticien });
+
+      if (!praticienExiste) {
+        throw new Error('Le praticien n\'existe pas.');
+      }
+
 
       const nouveauSuivi = new PortefeuilleModel({
           visiteur: data.visiteur,     
