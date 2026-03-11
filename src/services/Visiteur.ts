@@ -12,7 +12,7 @@ export class VisiteurService {
     try {
       // Vérifier si l'email existe déjà
       const existingVisiteur = await VisiteurModel.findOne({ email: visiteurData.email });
-     
+
       if (existingVisiteur) {
         throw new Error(`Un visiteur avec l'email ${visiteurData.email} existe déjà`);
       }
@@ -24,8 +24,11 @@ export class VisiteurService {
       // Gestion des erreurs de validation Mongoose
       if (error.name === 'ValidationError') {
         const messages = Object.values(error.errors).map((err: any) => err.message);
-        throw new Error(`Validation échouée: ${messages.join(', ')}`);
+        const errorMessage = `Validation échouée: ${messages.join(', ')}`;
+        console.error('[ValidationError]', errorMessage);
+        throw new Error(errorMessage);
       }
+      console.error('[Error]', error);
       throw error;
     }
   }
@@ -55,7 +58,7 @@ export class VisiteurService {
       const visiteur = await VisiteurModel.findById(id)
         .select('nom prenom -_id')
         .exec();
-     
+
       if (!visiteur) {
         throw new Error(`Visiteur avec l'ID ${id} introuvable`);
       }
@@ -68,5 +71,5 @@ export class VisiteurService {
     }
   }
 
-  
+
 }

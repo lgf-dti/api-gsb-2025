@@ -78,6 +78,8 @@ describe('VisiteurService. createVisiteur', () => {
       expect(VisiteurModel.findOne).toHaveBeenCalledWith({ email: 'marie.dupont@test.com' });
     });
 
+
+    // Normalement Ici, plutôt un test d'intégration pour valider les règles de validation avant d'arriver au service, mais on peut simuler une ValidationError Mongoose pour tester la gestion des erreurs dans le service
     test('échoue si données invalides', async () => {
       // ARRANGE
       const visiteurData: ICreateVisiteur = {
@@ -106,7 +108,39 @@ describe('VisiteurService. createVisiteur', () => {
         'Validation échouée: Email invalide'
       );
       expect(VisiteurModel.findOne).toHaveBeenCalledWith({ email: 'invalid-email' });
-      
+
+    });
+
+    test('échoue si email trop long', async () => {
+      // ARRANGE
+      const email = 'a'.repeat(320) + '@test.com'; // 320 caractères = invalide
+      const visiteurData: ICreateVisiteur = {
+        nom: 'Dupont',
+        prenom: 'Marie',
+        email: email,
+        tel: '0612345678'
+      };
+
+      // Mock findOne : email n'existe pas
+      (VisiteurModel.findOne as jest.Mock).mockResolvedValue(null);
+
+      // Mock constructeur et save : simule une ValidationError Mongoose
+      const mockVisiteurInstance = {
+        save: jest.fn().mockRejectedValue({
+          name: 'ValidationError',
+          errors: {
+            email: { message: 'L\'email ne doit pas dépasser 320 caractères' }
+          }
+        })
+      };
+      (VisiteurModel as any).mockImplementation(() => mockVisiteurInstance);
+
+      // ASSERT
+      await expect(service.createVisiteur(visiteurData)).rejects.toThrow(
+        'Validation échouée: L\'email ne doit pas dépasser 320 caractères'
+      );
+      expect(VisiteurModel.findOne).toHaveBeenCalledWith({ email: email });
+
     });
 
   });
