@@ -19,6 +19,8 @@ export interface IVisiteur{
   visites?: IVisite[]; 
   portefeuille?: IPortefeuille[];
 
+  isJunior: () => boolean;
+
 }
 
 

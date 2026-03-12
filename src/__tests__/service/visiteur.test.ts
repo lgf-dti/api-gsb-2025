@@ -1,8 +1,8 @@
-jest.mock('../models/Visiteur');
+jest.mock('../../models/Visiteur');
 
-import { VisiteurService } from '../services/Visiteur';
-import { VisiteurModel } from '../models/Visiteur';
-import { ICreateVisiteur } from '../models/interfaces/IVisiteur';
+import { VisiteurService } from '../../services/Visiteur';
+import { VisiteurModel } from '../../models/Visiteur';
+import { ICreateVisiteur } from '../../models/interfaces/IVisiteur';
 
 describe('VisiteurService. createVisiteur', () => {
   let service: VisiteurService;
@@ -104,7 +104,7 @@ describe('VisiteurService. createVisiteur', () => {
       // ARRANGE
       const email = 'a'.repeat(320) + '@test.com'; // 320 caractères = invalide
       visiteurData.email = email;
-       // Mock findOne : email n'existe pas
+      // Mock findOne : email n'existe pas
       (VisiteurModel.findOne as jest.Mock).mockResolvedValue(null);
 
       // Mock constructeur et save : simule une ValidationError Mongoose

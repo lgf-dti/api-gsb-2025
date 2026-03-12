@@ -1,7 +1,5 @@
 import mongoose, { Schema, Model, Document } from 'mongoose';
 import { IVisiteur } from './interfaces/IVisiteur';
-import { listeners } from 'process';
-
 
 export type IVisiteurDocument = IVisiteur & Document;
 /**
@@ -64,7 +62,7 @@ visiteurSchema.virtual('portefeuille', {
   foreignField: 'visiteurId', 
 });
 
-visiteurSchema.methods.isJunior = function (): boolean {
+visiteurSchema.methods.isJunior = function (this: IVisiteurDocument): boolean {
   const now = new Date();
   let isJunior = false;
   if (this.dateEmbauche) {
@@ -76,6 +74,7 @@ visiteurSchema.methods.isJunior = function (): boolean {
   }
   return isJunior;
 }
+
 
 // Index sur email pour optimiser les recherches
 visiteurSchema.index({ email: 1 });
