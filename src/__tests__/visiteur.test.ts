@@ -6,22 +6,24 @@ import { ICreateVisiteur } from '../models/interfaces/IVisiteur';
 
 describe('VisiteurService. createVisiteur', () => {
   let service: VisiteurService;
+  let visiteurData: ICreateVisiteur;
 
   beforeEach(() => {
     service = new VisiteurService();
     jest.clearAllMocks();
+
+    visiteurData = {
+      nom: 'Dupont',
+      prenom: 'Marie',
+      email: 'marie.dupont@test.com',
+      tel: '0612345678'
+    };
+
   });
 
   describe('Création d\'un visiteur réussie', () => {
     test('crée un visiteur si email libre et données valides', async () => {
       // ARRANGE
-      const visiteurData: ICreateVisiteur = {
-        nom: 'Dupont',
-        prenom: 'Marie',
-        email: 'marie.dupont@test.com',
-        tel: '0612345678'
-      };
-
       const expectedVisiteur = {
         ...visiteurData,
         _id: '507f1f77bcf86cd799439011',
@@ -53,13 +55,6 @@ describe('VisiteurService. createVisiteur', () => {
   describe('Création d\'un visiteur échouée', () => {
     test('échoue si email déjà utilisé', async () => {
       // ARRANGE
-      const visiteurData: ICreateVisiteur = {
-        nom: 'Dupont',
-        prenom: 'Marie',
-        email: 'marie.dupont@test.com',
-        tel: '0612345678'
-      };
-
       const existingVisiteur = {
         ...visiteurData,
         _id: '507f1f77bcf86cd799439011',
@@ -82,13 +77,7 @@ describe('VisiteurService. createVisiteur', () => {
     // Normalement Ici, plutôt un test d'intégration pour valider les règles de validation avant d'arriver au service, mais on peut simuler une ValidationError Mongoose pour tester la gestion des erreurs dans le service
     test('échoue si données invalides', async () => {
       // ARRANGE
-      const visiteurData: ICreateVisiteur = {
-        nom: 'Dupont',
-        prenom: 'Marie',
-        email: 'invalid-email',
-        tel: '0612345678'
-      };
-
+      visiteurData.email = 'invalid-email'; // format invalide
       // Mock findOne : email n'existe pas
       (VisiteurModel.findOne as jest.Mock).mockResolvedValue(null);
 
@@ -114,14 +103,8 @@ describe('VisiteurService. createVisiteur', () => {
     test('échoue si email trop long', async () => {
       // ARRANGE
       const email = 'a'.repeat(320) + '@test.com'; // 320 caractères = invalide
-      const visiteurData: ICreateVisiteur = {
-        nom: 'Dupont',
-        prenom: 'Marie',
-        email: email,
-        tel: '0612345678'
-      };
-
-      // Mock findOne : email n'existe pas
+      visiteurData.email = email;
+       // Mock findOne : email n'existe pas
       (VisiteurModel.findOne as jest.Mock).mockResolvedValue(null);
 
       // Mock constructeur et save : simule une ValidationError Mongoose
