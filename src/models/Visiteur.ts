@@ -1,5 +1,6 @@
 import mongoose, { Schema, Model, Document } from 'mongoose';
 import { IVisiteur } from './interfaces/IVisiteur';
+import { listeners } from 'process';
 
 
 export type IVisiteurDocument = IVisiteur & Document;
@@ -62,6 +63,19 @@ visiteurSchema.virtual('portefeuille', {
   localField: '_id',      
   foreignField: 'visiteurId', 
 });
+
+visiteurSchema.methods.isJunior = function (): boolean {
+  const now = new Date();
+  let isJunior = false;
+  if (this.dateEmbauche) {
+    const diffInMs = now.getTime() - this.dateEmbauche.getTime();
+    const diffInYears = diffInMs / (1000 * 60 * 60 * 24 * 365);
+    if (diffInYears <= 1) {
+      isJunior = true;
+    }
+  }
+  return isJunior;
+}
 
 // Index sur email pour optimiser les recherches
 visiteurSchema.index({ email: 1 });
