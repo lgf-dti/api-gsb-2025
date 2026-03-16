@@ -1,4 +1,3 @@
-import { PraticienController } from '../controllers/Praticien';
 import { PortefeuilleModel, IPortefeuilleDocument } from '../models/Portefeuille';
 import { IAddPraticienToPortefeuille } from '../models/interfaces/IPortefeuille';
 import { PraticienModel } from '../models/Praticien';
@@ -6,16 +5,16 @@ import { PraticienModel } from '../models/Praticien';
  * Service pour gérer la logique métier du portefeuille
  */
 export class PortefeuilleService {
-  
+
   /**
    * Ajoute un praticien au portefeuille d'un visiteur (Création du lien)
    */
   public async ajouterPraticien(data: IAddPraticienToPortefeuille): Promise<IPortefeuilleDocument> {
     try {
       const lienExistant = await PortefeuilleModel.findOne({
-            visiteur: data.visiteur,
-            praticien: data.praticien
-          });
+        visiteur: data.visiteur,
+        praticien: data.praticien
+      });
 
       if (lienExistant) {
         throw new Error('Ce praticien est déjà dans le portefeuille de ce visiteur.');
@@ -29,17 +28,17 @@ export class PortefeuilleService {
 
 
       const nouveauSuivi = new PortefeuilleModel({
-          visiteur: data.visiteur,     
-          praticien: data.praticien,   
-          dateDebutSuivi: new Date()
+        visiteur: data.visiteur,
+        praticien: data.praticien,
+        dateDebutSuivi: new Date()
       });
       await nouveauSuivi.save();
-      
+
       return await nouveauSuivi.populate('praticien');
 
     } catch (error: any) {
       if (error.code === 11000) { // Erreur duplicata MongoDB si index unique composite
-         throw new Error('Ce lien existe déjà.');
+        throw new Error('Ce lien existe déjà.');
       }
       throw error;
     }
@@ -81,8 +80,8 @@ export class PortefeuilleService {
   }
 
 
-  
-  
+
+
 
   /**
    * Retire un praticien du portefeuille
@@ -90,7 +89,7 @@ export class PortefeuilleService {
   public async retirerPraticien(visiteurId: string, praticienId: string): Promise<void> {
     try {
       const result = await PortefeuilleModel.findOneAndDelete({
-        visiteur : visiteurId,
+        visiteur: visiteurId,
         praticien: praticienId
       });
 
@@ -102,24 +101,32 @@ export class PortefeuilleService {
     }
   }
 
-    /**
-   * Arrête le suivi d'un praticien dans le portefeuille
-   */
+  /**
+ * Arrête le suivi d'un praticien dans le portefeuille
+ */
   public async arreterSuivi(visiteurId: string, praticienId: string): Promise<void> {
     try {
       const result = await PortefeuilleModel.findOneAndUpdate({
-        visiteur : visiteurId,
+        visiteur: visiteurId,
         praticien: praticienId,
-      },{
+      }, {
         dateFinSuivi: new Date()
       });
 
       if (!result) {
         throw new Error('Lien introuvable dans le portefeuille.');
       }
-        
+
     } catch (error) {
       throw error;
     }
+  }
+
+  public async countPraticiensPortefeuilleByVisiteur(visiteurId: string): Promise<number> {
+    return PortefeuilleModel.countDocuments({ visiteur: visiteurId });
+  }
+
+  public async countPraticiensActifsPortefeuilleByVisiteur(visiteurId: string): Promise<number> {
+    return PortefeuilleModel.countDocuments({ visiteur: visiteurId, dateFinSuivi: null });
   }
 }
