@@ -6,6 +6,7 @@ import { Database } from './config/Database';
 import { VisiteurRoutes } from './routes/Visiteur';
 import { PraticienRoutes } from './routes/Praticien';
 import { VisiteRoutes } from './routes/Visite';
+import { UserRoutes } from './routes/User';
 
 // Chargement des variables d'environnement
 dotenv.config();
@@ -76,6 +77,10 @@ class App {
       });
     });
   
+    // Routes d'authentification
+    const userRoutes = new UserRoutes(); 
+    this.app.use('/api/auth', userRoutes.router);
+
     // Routes visiteurs
     const visiteurRoutes = new VisiteurRoutes();
     this.app.use('/api/visiteurs', visiteurRoutes.router);

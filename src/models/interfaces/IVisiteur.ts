@@ -1,4 +1,3 @@
-import { Types } from "mongoose";
 import { IVisite } from "./IVisite"; 
 import { IPortefeuille } from "./IPortefeuille"; 
 
@@ -10,7 +9,6 @@ export interface IVisiteur{
   _id?: string;
   nom: string;
   prenom: string;
-  email: string;
   tel: string;
   dateEmbauche?: Date;
   createdAt?: Date;
@@ -30,7 +28,6 @@ export interface IVisiteur{
 export interface ICreateVisiteur {
   nom: string;
   prenom: string;
-  email: string;
   tel: string;
   dateEmbauche?: Date;
 }

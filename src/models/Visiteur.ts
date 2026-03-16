@@ -1,4 +1,5 @@
-import mongoose, { Schema, Model, Document } from 'mongoose';
+import { Schema, Document, Model } from 'mongoose';
+import { User } from './User';
 import { IVisiteur } from './interfaces/IVisiteur';
 
 export type IVisiteurDocument = IVisiteur & Document;
@@ -21,14 +22,6 @@ const visiteurSchema = new Schema<IVisiteurDocument>(
       minlength: [2, 'Le prénom doit contenir au moins 2 caractères'],
       maxlength: [50, 'Le prénom ne peut pas dépasser 50 caractères']
     },
-    email: {
-      type: String,
-      required: [true, "L'email est obligatoire"],
-      unique: true,
-      lowercase: true,
-      trim: true,
-      match: [/^\S+@\S+\.\S+$/, 'Email invalide']
-    },
     tel: {
       type: String,
       required: [true, 'Le numéro de téléphone est obligatoire'],
@@ -42,8 +35,6 @@ const visiteurSchema = new Schema<IVisiteurDocument>(
   
   },
   {
-    timestamps: true,
-    versionKey: false,
     toJSON: { virtuals: true },   
     toObject: { virtuals: true },
     id: false 
@@ -79,4 +70,4 @@ visiteurSchema.methods.isJunior = function (this: IVisiteurDocument): boolean {
 // Index sur email pour optimiser les recherches
 visiteurSchema.index({ email: 1 });
 
-export const VisiteurModel: Model<IVisiteurDocument> = mongoose.model<IVisiteurDocument>('Visiteur', visiteurSchema);
+export const VisiteurModel = User.discriminator<IVisiteurDocument>('visiteur', visiteurSchema);
