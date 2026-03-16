@@ -15,7 +15,7 @@ export class PortefeuilleController {
     }
   };
 
-    // GET /visiteurs/:visiteurId/portefeuille
+  // GET /visiteurs/:visiteurId/portefeuille
   public getPortefeuilleActif = async (req: Request, res: Response) => {
     try {
       const { visiteurId } = req.params;
@@ -27,15 +27,15 @@ export class PortefeuilleController {
   };
 
   // POST /visiteurs/:visiteurId/portefeuille
-  public ajouterPraticien = async (req: Request, res: Response) => { 
+  public ajouterPraticien = async (req: Request, res: Response) => {
     try {
       const { visiteurId } = req.params;
       const { praticienId } = req.body;
 
       const lien = await this.portefeuilleService.ajouterPraticien({
-        visiteur: visiteurId, 
+        visiteur: visiteurId,
         praticien: praticienId,
-        dateDebutSuivi: new Date() 
+        dateDebutSuivi: new Date()
       });
       res.status(201).json(lien);
     } catch (error: any) {
@@ -54,13 +54,33 @@ export class PortefeuilleController {
     }
   };
 
-   // PATCH /visiteurs/:visiteurId/portefeuille/
+  // PATCH /visiteurs/:visiteurId/portefeuille/
   public arreterSuiviPraticien = async (req: Request, res: Response) => {
     try {
-      const { visiteurId} = req.params;
+      const { visiteurId } = req.params;
       const { praticienId } = req.body;
       await this.portefeuilleService.arreterSuivi(visiteurId, praticienId);
       res.status(200).send();
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  };
+
+  public countPraticiensPortefeuille = async (req: Request, res: Response) => {
+    try {
+      const { visiteurId } = req.params;
+      const count = await this.portefeuilleService.countPraticiensPortefeuilleByVisiteur(visiteurId);
+      res.status(200).json({ count });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  };
+
+  public countPraticiensActifsPortefeuille = async (req: Request, res: Response) => {
+    try {
+      const { visiteurId } = req.params;
+      const count = await this.portefeuilleService.countPraticiensActifsPortefeuilleByVisiteur(visiteurId);
+      res.status(200).json({ count });
     } catch (error: any) {
       res.status(500).json({ message: error.message });
     }

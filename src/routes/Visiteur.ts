@@ -42,6 +42,11 @@ export class VisiteurRoutes {
     this.router.delete('/:visiteurId/portefeuille/:praticienId', this.portefeuilleController.retirerPraticien);
     // PATCH /api/visiteurs/:id/portefeuille - Arrêter le suivi d'un praticien
     this.router.patch('/:visiteurId/portefeuille', this.portefeuilleController.arreterSuiviPraticien);
+    // GET /api/visiteurs/:id/portefeuille/count - Compter les praticiens du portefeuille
+    this.router.get('/:visiteurId/portefeuille/count', this.portefeuilleController.countPraticiensPortefeuille);
+    // GET /api/visiteurs/:id/portefeuille/actif/count - Compter les praticiens actifs du portefeuille
+    this.router.get('/:visiteurId/portefeuille/actif/count', this.portefeuilleController.countPraticiensActifsPortefeuille);
+
   }
 }
 
