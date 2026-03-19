@@ -16,12 +16,13 @@ export class VisiteurController {
   public createVisiteur = async (req: Request, res: Response): Promise<void> => {
     try {
       console.log('Données reçues pour la création du visiteur:', req.body);
-    const { nom, prenom, email, tel, dateEmbauche } = req.body;
+    const { nom, prenom, email, password, tel, dateEmbauche } = req.body;
     
     const visiteurData = {
+      email,
+      password,
       nom,
       prenom,
-      email,
       tel,
       dateEmbauche
     };
