@@ -1,6 +1,7 @@
 
 import { VisiteurModel, IVisiteurDocument } from '../models/Visiteur';
 import { ICreateVisiteur } from '../models/interfaces/IVisiteur';
+import bcrypt from 'bcrypt';
 /**VisiteurModel
  * Service pour gérer la logique métier des visiteurs
  */
@@ -16,8 +17,10 @@ export class VisiteurService {
       if (existingVisiteur) {
         throw new Error(`Un visiteur avec l'email ${visiteurData.email} existe déjà`);
       }
+      // Hacher le mot de passe avant de sauvegarder
+      const hashedPassword = await bcrypt.hash(visiteurData.password, 10);
       // Créer et sauvegarder le visiteur
-      const visiteur = new VisiteurModel(visiteurData);
+      const visiteur = new VisiteurModel({ ...visiteurData, password: hashedPassword, role: 'visiteur' });
       await visiteur.save();
       return visiteur;
     } catch (error: any) {
