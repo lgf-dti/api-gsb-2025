@@ -4,6 +4,7 @@ import { PortefeuilleController } from '../controllers/Portefeuille';
 import { requestLimiter } from '../middlewares/rateLimiter';
 import { createVisiteurRules } from '../validators/visiteurValidator';
 import { dataValidation } from '../middlewares/dataValidation'; 
+import {authJWT} from '../middlewares/auth';
 
 /**
  * Configuration des routes pour les visiteurs
@@ -26,9 +27,13 @@ export class VisiteurRoutes {
     // POST /api/visiteurs - Créer un visiteur
     this.router.post('/', requestLimiter, createVisiteurRules, dataValidation, this.visiteurController.createVisiteur);
         // GET /api/visiteurs - Récupérer tous les visiteurs
-    this.router.get('/', requestLimiter, this.visiteurController.getAllVisiteurs);
+    this.router.get('/', requestLimiter, authJWT, this.visiteurController.getAllVisiteurs);
         // GET /api/visiteurs/:id - Récupérer un visiteur par ID
-    this.router.get('/:id', this.visiteurController.getVisiteurById);
+    this.router.get('/:id', authJWT, this.visiteurController.getVisiteurById);
+    // POST /api/auth/signup - Créer un compte 
+    this.router.post('/creeruncompte', this.visiteurController.creerUnCompte); 
+        // POST /api/auth/signup - Créer un compte 
+    this.router.post('/connexion', this.visiteurController.seConnecter); 
 
 
     // --- Gestion du Portefeuille ---

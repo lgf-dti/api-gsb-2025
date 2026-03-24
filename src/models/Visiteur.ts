@@ -29,6 +29,12 @@ const visiteurSchema = new Schema<IVisiteurDocument>(
       trim: true,
       match: [/^\S+@\S+\.\S+$/, 'Email invalide']
     },
+    password: {
+      type: String,
+      required: [true, "Le mot de passe est obligatoire"],
+      minlength: [12, "Le mot de passe doit contenir au moins 12 caractères"],
+      trim: true
+    },
     tel: {
       type: String,
       required: [true, 'Le numéro de téléphone est obligatoire'],

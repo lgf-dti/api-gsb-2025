@@ -11,6 +11,7 @@ export interface IVisiteur{
   nom: string;
   prenom: string;
   email: string;
+  password: string;
   tel: string;
   dateEmbauche?: Date;
   createdAt?: Date;
@@ -31,6 +32,7 @@ export interface ICreateVisiteur {
   nom: string;
   prenom: string;
   email: string;
+  password: string;
   tel: string;
   dateEmbauche?: Date;
 }
