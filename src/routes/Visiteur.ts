@@ -25,7 +25,7 @@ export class VisiteurRoutes {
  
     
     // POST /api/visiteurs - Créer un visiteur
-    this.router.post('/', requestLimiter, createVisiteurRules, dataValidation, this.visiteurController.createVisiteur);
+    //this.router.post('/', requestLimiter, createVisiteurRules, dataValidation, this.visiteurController.createVisiteur);
         // GET /api/visiteurs - Récupérer tous les visiteurs
     this.router.get('/', requestLimiter, authJWT, this.visiteurController.getAllVisiteurs);
         // GET /api/visiteurs/:id - Récupérer un visiteur par ID
