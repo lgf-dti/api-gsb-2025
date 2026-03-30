@@ -32,7 +32,7 @@ export class VisiteurController {
   /**
    * GET /api/visiteurs/:id - Récupérer un visiteur par ID
    */
-  public getVisiteurById = async (_req: Request, res: Response): Promise<void> => {
+  public getVisiteurById = async (req: Request, res: Response): Promise<void> => {
     try {
       const visiteur = await this.visiteurService.getVisiteurById(req.params.id);
      
