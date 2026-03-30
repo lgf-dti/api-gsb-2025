@@ -2,8 +2,6 @@ import { Router } from 'express';
 import { VisiteurController } from '../controllers/Visiteur';
 import { PortefeuilleController } from '../controllers/Portefeuille';
 import { requestLimiter } from '../middlewares/rateLimiter';
-import { createVisiteurRules } from '../validators/visiteurValidator';
-import { dataValidation } from '../middlewares/dataValidation'; 
 import {authJWT} from '../middlewares/auth';
 
 /**

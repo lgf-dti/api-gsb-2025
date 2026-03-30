@@ -31,7 +31,7 @@ export class PraticienController {
   /**
    * GET /api/praticiens - Récupérer tous les praticiens
    */
-  public getAllPraticiens = async (req: Request, res: Response): Promise<void> => {
+  public getAllPraticiens = async (_req: Request, res: Response): Promise<void> => {
     try {
       const praticiens = await this.praticienService.getAllPraticiens();
      
@@ -50,7 +50,7 @@ export class PraticienController {
   /**
    * GET /api/praticiens/:id - Récupérer un praticien par ID
    */
-  public getPraticienById = async (req: Request, res: Response): Promise<void> => {
+  public getPraticienById = async (_req: Request, res: Response): Promise<void> => {
     try {
       const praticien = await this.praticienService.getPraticienById(req.params.id);
      
