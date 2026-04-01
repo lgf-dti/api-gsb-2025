@@ -2,11 +2,11 @@
   "name": "api-gsb-2025",
   "version": "1.0.0",
   "description": "API REST with Express.js, TypeScript, and MongoDB",
-  "main": "dist/server.js",
+  "main": "dist/Server.js",
   "scripts": {
     "dev": "nodemon",
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "node dist/Server.js",
     "test": "jest"
   },
   "keywords": [
