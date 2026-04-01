@@ -16,6 +16,7 @@ describe('VisiteurService. createVisiteur', () => {
       nom: 'Dupont',
       prenom: 'Marie',
       email: 'marie.dupont@test.com',
+      password: 'password123',
       tel: '0612345678'
     };
 
