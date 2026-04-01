@@ -1,4 +1,3 @@
-import { Types } from "mongoose";
 import { IVisite } from "./IVisite"; 
 import { IPortefeuille } from "./IPortefeuille"; 
 
